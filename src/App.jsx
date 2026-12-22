@@ -4,6 +4,7 @@ import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import CategoryFilter from './components/CategoryFilter.jsx'
+import ProgressBar from './components/ProgressBar.jsx'
 import { getTodayString } from './utils/validateTask.js'
 import useLocalStorage from './hooks/useLocalStorage.js'
 import './App.css'
@@ -183,6 +184,11 @@ function App() {
 
         <section className="panel list-panel" aria-labelledby="list-heading">
           <h2 id="list-heading">Your tasks</h2>
+          <ProgressBar
+            done={counts.completed}
+            total={counts.all}
+            categoryFilter={categoryFilter}
+          />
           <FilterBar
             statusFilter={statusFilter}
             counts={counts}
