@@ -29,6 +29,19 @@ function App() {
     setTasks(remainingTasks)
   }
 
+  // Replace only the task with this id; every other task stays the same.
+  // { ...task, ...changes } keeps id, completed and createdAt, and
+  // overwrites title, category and dueDate with the new values.
+  function updateTask(id, changes) {
+    const updatedTasks = tasks.map((task) => {
+      if (task.id === id) {
+        return { ...task, ...changes }
+      }
+      return task
+    })
+    setTasks(updatedTasks)
+  }
+
   return (
     <>
       <Header />
@@ -41,7 +54,11 @@ function App() {
 
         <section className="panel list-panel" aria-labelledby="list-heading">
           <h2 id="list-heading">Your tasks</h2>
-          <TaskList tasks={tasks} onDeleteTask={deleteTask} />
+          <TaskList
+            tasks={tasks}
+            onDeleteTask={deleteTask}
+            onEditTask={updateTask}
+          />
         </section>
       </main>
     </>

@@ -1,15 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
+import TaskEditForm from './TaskEditForm.jsx'
 import formatDate from '../utils/formatDate.js'
 import './TaskItem.css'
 
-// One task card. Features 5 and 6 add the edit and complete buttons.
-function TaskItem({ task, onDelete }) {
+// One task card. Feature 6 adds the complete checkbox.
+function TaskItem({ task, onDelete, onEdit }) {
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
+  const [isEditing, setIsEditing] = useState(false)
 
   // Refs give us the real button elements, so we can move keyboard focus
   const deleteButtonRef = useRef(null)
   const cancelButtonRef = useRef(null)
+  const editButtonRef = useRef(null)
   const wasConfirmingRef = useRef(false)
+  const wasEditingRef = useRef(false)
 
   // Move focus to the right button whenever the confirm row opens or closes
   useEffect(() => {
@@ -23,10 +27,37 @@ function TaskItem({ task, onDelete }) {
     wasConfirmingRef.current = isConfirmingDelete
   }, [isConfirmingDelete])
 
+  // When the edit form closes, put focus back on the pencil button.
+  // (TaskEditForm puts focus in its title field when it opens.)
+  useEffect(() => {
+    if (!isEditing && wasEditingRef.current) {
+      editButtonRef.current.focus()
+    }
+    wasEditingRef.current = isEditing
+  }, [isEditing])
+
   function handleConfirmKeyDown(event) {
     if (event.key === 'Escape') {
       setIsConfirmingDelete(false)
     }
+  }
+
+  function handleSave(changes) {
+    onEdit(task.id, changes)
+    setIsEditing(false)
+  }
+
+  // While editing, the whole card is the edit form
+  if (isEditing) {
+    return (
+      <li className="task-item">
+        <TaskEditForm
+          task={task}
+          onSave={handleSave}
+          onCancel={() => setIsEditing(false)}
+        />
+      </li>
+    )
   }
 
   // "Work" -> "badge-work", which picks the colour in TaskItem.css
@@ -47,6 +78,30 @@ function TaskItem({ task, onDelete }) {
 
       {!isConfirmingDelete && (
         <div className="task-actions">
+          <button
+            ref={editButtonRef}
+            type="button"
+            className="icon-button edit-button"
+            aria-label={`Edit task: ${task.title}`}
+            title="Edit task"
+            onClick={() => setIsEditing(true)}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+          </button>
+
           <button
             ref={deleteButtonRef}
             type="button"

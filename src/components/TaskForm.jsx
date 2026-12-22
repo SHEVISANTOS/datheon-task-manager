@@ -1,44 +1,11 @@
 import { useState } from 'react'
 import categories from '../data/categories.js'
+import { validateTask, getTodayString } from '../utils/validateTask.js'
 import './TaskForm.css'
 
-const MAX_TITLE_LENGTH = 100
-
-// Today as "YYYY-MM-DD" in the user's own time zone, the same format a
-// date input uses. (toISOString() would use UTC and can be a day off.)
-function getTodayString() {
-  const today = new Date()
-  const year = today.getFullYear()
-  const month = String(today.getMonth() + 1).padStart(2, '0')
-  const day = String(today.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
 // Worked out once when the page loads; only used to grey out past days
-// in the date picker. The real check in validate() uses a fresh value.
+// in the date picker. The real check in validateTask() uses a fresh value.
 const todayForPicker = getTodayString()
-
-// Returns an object with a message for each field that has a problem.
-// An empty object means everything is fine.
-function validate(title, dueDate) {
-  const errors = {}
-  const cleanTitle = title.trim()
-
-  if (cleanTitle === '') {
-    errors.title = 'Please enter a task title.'
-  } else if (cleanTitle.length > MAX_TITLE_LENGTH) {
-    errors.title = `Keep the title under ${MAX_TITLE_LENGTH} characters.`
-  }
-
-  if (dueDate === '') {
-    errors.dueDate = 'Please pick a due date.'
-  } else if (dueDate < getTodayString()) {
-    // "YYYY-MM-DD" strings compare correctly as plain text
-    errors.dueDate = 'The due date cannot be in the past.'
-  }
-
-  return errors
-}
 
 function TaskForm({ onAddTask }) {
   const [title, setTitle] = useState('')
@@ -50,7 +17,7 @@ function TaskForm({ onAddTask }) {
     // Stop the browser from reloading the page
     event.preventDefault()
 
-    const newErrors = validate(title, dueDate)
+    const newErrors = validateTask(title, dueDate)
     setErrors(newErrors)
 
     // Any error message means we stop here
