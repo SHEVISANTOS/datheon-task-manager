@@ -2,11 +2,43 @@ import { useState } from 'react'
 import Header from './components/Header.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
+import FilterBar from './components/FilterBar.jsx'
 import './App.css'
+
+// The sentence shown when the list is empty, depending on why it is empty
+function getEmptyMessage(totalTasks, statusFilter) {
+  if (totalTasks === 0) {
+    return 'No tasks yet.'
+  }
+  if (statusFilter === 'active') {
+    return 'No active tasks: all done!'
+  }
+  if (statusFilter === 'completed') {
+    return 'No completed tasks yet.'
+  }
+  return 'No tasks yet.'
+}
 
 function App() {
   // The one list of tasks. Feature 10 swaps this for useLocalStorage.
   const [tasks, setTasks] = useState([])
+  const [statusFilter, setStatusFilter] = useState('all')
+
+  // Everything below is worked out from state on every render, never
+  // stored separately, so it can never get out of sync with the tasks.
+  const completedCount = tasks.filter((task) => task.completed).length
+  const counts = {
+    all: tasks.length,
+    active: tasks.length - completedCount,
+    completed: completedCount,
+  }
+
+  let visibleTasks = tasks
+  if (statusFilter === 'active') {
+    visibleTasks = tasks.filter((task) => !task.completed)
+  } else if (statusFilter === 'completed') {
+    visibleTasks = tasks.filter((task) => task.completed)
+  }
 
   // TaskForm sends { title, category, dueDate }; App adds the rest
   function addTask(formValues) {
@@ -65,8 +97,14 @@ function App() {
 
         <section className="panel list-panel" aria-labelledby="list-heading">
           <h2 id="list-heading">Your tasks</h2>
+          <FilterBar
+            statusFilter={statusFilter}
+            counts={counts}
+            onChange={setStatusFilter}
+          />
           <TaskList
-            tasks={tasks}
+            tasks={visibleTasks}
+            emptyMessage={getEmptyMessage(tasks.length, statusFilter)}
             onDeleteTask={deleteTask}
             onEditTask={updateTask}
             onToggleTask={toggleTask}
