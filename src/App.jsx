@@ -5,6 +5,7 @@ import TaskList from './components/TaskList.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import CategoryFilter from './components/CategoryFilter.jsx'
 import { getTodayString } from './utils/validateTask.js'
+import useLocalStorage from './hooks/useLocalStorage.js'
 import './App.css'
 
 // The sentence shown when the list is empty, depending on why it is empty
@@ -32,8 +33,9 @@ function getEmptyMessage(totalTasks, tasksInCategoryCount, statusFilter, categor
 }
 
 function App() {
-  // The one list of tasks. Feature 10 swaps this for useLocalStorage.
-  const [tasks, setTasks] = useState([])
+  // The one list of tasks, saved in the browser so it survives a refresh.
+  // Everything else in App uses it exactly like useState.
+  const [tasks, setTasks] = useLocalStorage('datheon-tasks', [])
   const [statusFilter, setStatusFilter] = useState('all')
   const [categoryFilter, setCategoryFilter] = useState('All')
 
