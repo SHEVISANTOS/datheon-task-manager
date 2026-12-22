@@ -1,0 +1,77 @@
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.category-filter-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.category-pill {
+  padding: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.category-pill:hover {
+  border-color: currentColor;
+}
+
+.category-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Each pill uses the same colours as its category badge on the cards */
+.pill-all {
+  color: var(--accent);
+}
+
+.pill-work {
+  color: var(--badge-work-text);
+}
+
+.pill-personal {
+  color: var(--badge-personal-text);
+}
+
+.pill-study {
+  color: var(--badge-study-text);
+}
+
+/* Selected: filled background and a border in the pill's own colour */
+.category-pill.selected {
+  border-color: currentColor;
+}
+
+.pill-all.selected {
+  background-color: rgba(34, 197, 94, 0.15);
+}
+
+.pill-work.selected {
+  background-color: var(--badge-work-bg);
+}
+
+.pill-personal.selected {
+  background-color: var(--badge-personal-bg);
+}
+
+.pill-study.selected {
+  background-color: var(--badge-study-bg);
+}

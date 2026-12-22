@@ -3,41 +3,62 @@ import Header from './components/Header.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
 import FilterBar from './components/FilterBar.jsx'
+import CategoryFilter from './components/CategoryFilter.jsx'
 import './App.css'
 
 // The sentence shown when the list is empty, depending on why it is empty
-function getEmptyMessage(totalTasks, statusFilter) {
+function getEmptyMessage(totalTasks, tasksInCategoryCount, statusFilter, categoryFilter) {
   if (totalTasks === 0) {
     return 'No tasks yet.'
   }
+
+  // "Study " when a category is picked, nothing when it is "All"
+  let categoryWord = ''
+  if (categoryFilter !== 'All') {
+    categoryWord = categoryFilter + ' '
+  }
+
+  if (tasksInCategoryCount === 0) {
+    return `No ${categoryWord}tasks yet.`
+  }
   if (statusFilter === 'active') {
-    return 'No active tasks: all done!'
+    return `No active ${categoryWord}tasks: all done!`
   }
   if (statusFilter === 'completed') {
-    return 'No completed tasks yet.'
+    return `No completed ${categoryWord}tasks yet.`
   }
-  return 'No tasks yet.'
+  return `No ${categoryWord}tasks yet.`
 }
 
 function App() {
   // The one list of tasks. Feature 10 swaps this for useLocalStorage.
   const [tasks, setTasks] = useState([])
   const [statusFilter, setStatusFilter] = useState('all')
+  const [categoryFilter, setCategoryFilter] = useState('All')
 
   // Everything below is worked out from state on every render, never
   // stored separately, so it can never get out of sync with the tasks.
-  const completedCount = tasks.filter((task) => task.completed).length
+
+  // Step 1: keep only the chosen category
+  let tasksInCategory = tasks
+  if (categoryFilter !== 'All') {
+    tasksInCategory = tasks.filter((task) => task.category === categoryFilter)
+  }
+
+  // The status counts follow the category, so they match the cards shown
+  const completedCount = tasksInCategory.filter((task) => task.completed).length
   const counts = {
-    all: tasks.length,
-    active: tasks.length - completedCount,
+    all: tasksInCategory.length,
+    active: tasksInCategory.length - completedCount,
     completed: completedCount,
   }
 
-  let visibleTasks = tasks
+  // Step 2: apply the status filter to what is left
+  let visibleTasks = tasksInCategory
   if (statusFilter === 'active') {
-    visibleTasks = tasks.filter((task) => !task.completed)
+    visibleTasks = tasksInCategory.filter((task) => !task.completed)
   } else if (statusFilter === 'completed') {
-    visibleTasks = tasks.filter((task) => task.completed)
+    visibleTasks = tasksInCategory.filter((task) => task.completed)
   }
 
   // TaskForm sends { title, category, dueDate }; App adds the rest
@@ -102,9 +123,18 @@ function App() {
             counts={counts}
             onChange={setStatusFilter}
           />
+          <CategoryFilter
+            categoryFilter={categoryFilter}
+            onChange={setCategoryFilter}
+          />
           <TaskList
             tasks={visibleTasks}
-            emptyMessage={getEmptyMessage(tasks.length, statusFilter)}
+            emptyMessage={getEmptyMessage(
+              tasks.length,
+              tasksInCategory.length,
+              statusFilter,
+              categoryFilter
+            )}
             onDeleteTask={deleteTask}
             onEditTask={updateTask}
             onToggleTask={toggleTask}
