@@ -3,8 +3,8 @@ import TaskEditForm from './TaskEditForm.jsx'
 import formatDate from '../utils/formatDate.js'
 import './TaskItem.css'
 
-// One task card. Feature 6 adds the complete checkbox.
-function TaskItem({ task, onDelete, onEdit }) {
+// One task card: complete checkbox, details, and edit/delete buttons.
+function TaskItem({ task, onDelete, onEdit, onToggle }) {
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
 
@@ -63,8 +63,22 @@ function TaskItem({ task, onDelete, onEdit }) {
   // "Work" -> "badge-work", which picks the colour in TaskItem.css
   const badgeClassName = `category-badge badge-${task.category.toLowerCase()}`
 
+  // The extra class strikes through the title and fades the card
+  let itemClassName = 'task-item'
+  if (task.completed) {
+    itemClassName = 'task-item task-completed'
+  }
+
   return (
-    <li className="task-item">
+    <li className={itemClassName}>
+      <input
+        type="checkbox"
+        className="complete-checkbox"
+        checked={task.completed}
+        onChange={() => onToggle(task.id)}
+        aria-label={`Mark ${task.title} as complete`}
+      />
+
       <div className="task-content">
         <h3 className="task-title">{task.title}</h3>
 

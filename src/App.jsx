@@ -42,6 +42,17 @@ function App() {
     setTasks(updatedTasks)
   }
 
+  // Flip one task between done and not done
+  function toggleTask(id) {
+    const updatedTasks = tasks.map((task) => {
+      if (task.id === id) {
+        return { ...task, completed: !task.completed }
+      }
+      return task
+    })
+    setTasks(updatedTasks)
+  }
+
   return (
     <>
       <Header />
@@ -58,6 +69,7 @@ function App() {
             tasks={tasks}
             onDeleteTask={deleteTask}
             onEditTask={updateTask}
+            onToggleTask={toggleTask}
           />
         </section>
       </main>
