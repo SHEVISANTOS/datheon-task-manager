@@ -1,7 +1,7 @@
 import TaskItem from './TaskItem.jsx'
 import './TaskList.css'
 
-function TaskList({ tasks }) {
+function TaskList({ tasks, onDeleteTask }) {
   // Simple message for now; feature 11 makes the empty states nicer
   if (tasks.length === 0) {
     return <p className="task-list-empty">No tasks yet.</p>
@@ -10,7 +10,7 @@ function TaskList({ tasks }) {
   return (
     <ul className="task-list">
       {tasks.map((task) => (
-        <TaskItem key={task.id} task={task} />
+        <TaskItem key={task.id} task={task} onDelete={onDeleteTask} />
       ))}
     </ul>
   )

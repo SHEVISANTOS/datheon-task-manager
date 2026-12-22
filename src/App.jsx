@@ -23,6 +23,12 @@ function App() {
     setTasks([newTask, ...tasks])
   }
 
+  // Keep every task except the one with this id
+  function deleteTask(id) {
+    const remainingTasks = tasks.filter((task) => task.id !== id)
+    setTasks(remainingTasks)
+  }
+
   return (
     <>
       <Header />
@@ -35,7 +41,7 @@ function App() {
 
         <section className="panel list-panel" aria-labelledby="list-heading">
           <h2 id="list-heading">Your tasks</h2>
-          <TaskList tasks={tasks} />
+          <TaskList tasks={tasks} onDeleteTask={deleteTask} />
         </section>
       </main>
     </>
