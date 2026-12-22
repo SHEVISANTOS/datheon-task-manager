@@ -6,18 +6,18 @@ reloads via localStorage.
 
 ## Features
 
-1. [ ] App layout: header, add-task form area, task list area
-2. [ ] Add task (title, category, due date) with validation
-3. [ ] Display tasks as cards with category badge and due date
-4. [ ] Delete task (with a confirm step)
-5. [ ] Edit task inline
-6. [ ] Toggle complete (strike-through style)
-7. [ ] Filter bar: All / Active / Completed, with counts
-8. [ ] Category filter
-9. [ ] Overdue highlight (due date before today)
-10. [ ] Save and load from localStorage (useLocalStorage hook)
-11. [ ] Empty states ("No tasks yet")
-12. [ ] Extra: progress bar ("5 of 8 done")
+1. [x] App layout: header, add-task form area, task list area
+2. [x] Add task (title, category, due date) with validation
+3. [x] Display tasks as cards with category badge and due date
+4. [x] Delete task (with a confirm step)
+5. [x] Edit task inline
+6. [x] Toggle complete (strike-through style)
+7. [x] Filter bar: All / Active / Completed, with counts
+8. [x] Category filter
+9. [x] Overdue highlight (due date before today)
+10. [x] Save and load from localStorage (useLocalStorage hook)
+11. [x] Empty states ("No tasks yet")
+12. [x] Extra: progress bar ("5 of 8 done")
 
 ## Structure
 
@@ -37,6 +37,6 @@ src/
 
 ## Deploy
 
-- [ ] Push to GitHub (datheon-task-manager)
-- [ ] Vercel: build `npm run build`, output `dist`
-- [ ] Live link in README and repo About section
+- [x] Push to GitHub (datheon-task-manager)
+- [x] Vercel: build `npm run build`, output `dist` — https://mbogo-task-manager.vercel.app/
+- [x] Live link in README and repo About section

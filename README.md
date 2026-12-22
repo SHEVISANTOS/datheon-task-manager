@@ -2,7 +2,7 @@
 
 A task manager to plan work, study and personal tasks with due dates. Tasks are saved in the browser, so they are still there after a refresh. Built with React + Vite as Task 2 of the Datheon Full Stack Web Development internship.
 
-🔗 **Live demo:** _coming soon (Vercel)_
+🔗 **Live demo:** https://mbogo-task-manager.vercel.app/
 
 ## Screenshots
 
