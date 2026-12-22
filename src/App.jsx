@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Header from './components/Header.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import CategoryFilter from './components/CategoryFilter.jsx'
+import { getTodayString } from './utils/validateTask.js'
 import './App.css'
 
 // The sentence shown when the list is empty, depending on why it is empty
@@ -35,6 +36,22 @@ function App() {
   const [tasks, setTasks] = useState([])
   const [statusFilter, setStatusFilter] = useState('all')
   const [categoryFilter, setCategoryFilter] = useState('All')
+
+  // Today's date ("YYYY-MM-DD"), used to spot overdue tasks.
+  // Passing the function (not calling it) runs it only on the first render.
+  const [today, setToday] = useState(getTodayString)
+
+  // Check the date once a minute, so tasks turn overdue at midnight even
+  // if the app stays open. If the date has not changed, React sees the
+  // same string and skips the re-render.
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      setToday(getTodayString())
+    }, 60 * 1000)
+
+    // Stop the timer if App is ever removed from the page
+    return () => clearInterval(timerId)
+  }, [])
 
   // Everything below is worked out from state on every render, never
   // stored separately, so it can never get out of sync with the tasks.
@@ -129,6 +146,7 @@ function App() {
           />
           <TaskList
             tasks={visibleTasks}
+            today={today}
             emptyMessage={getEmptyMessage(
               tasks.length,
               tasksInCategory.length,

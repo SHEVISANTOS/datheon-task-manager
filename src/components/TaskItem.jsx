@@ -4,7 +4,7 @@ import formatDate from '../utils/formatDate.js'
 import './TaskItem.css'
 
 // One task card: complete checkbox, details, and edit/delete buttons.
-function TaskItem({ task, onDelete, onEdit, onToggle }) {
+function TaskItem({ task, today, onDelete, onEdit, onToggle }) {
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
 
@@ -63,10 +63,17 @@ function TaskItem({ task, onDelete, onEdit, onToggle }) {
   // "Work" -> "badge-work", which picks the colour in TaskItem.css
   const badgeClassName = `category-badge badge-${task.category.toLowerCase()}`
 
-  // The extra class strikes through the title and fades the card
+  // Overdue = due before today and not finished. A task due today is not
+  // overdue yet. "YYYY-MM-DD" strings compare correctly as plain text.
+  const isOverdue = !task.completed && task.dueDate < today
+
+  // Extra classes: strike-through for done tasks, red edge for overdue ones
   let itemClassName = 'task-item'
   if (task.completed) {
-    itemClassName = 'task-item task-completed'
+    itemClassName = itemClassName + ' task-completed'
+  }
+  if (isOverdue) {
+    itemClassName = itemClassName + ' task-overdue'
   }
 
   return (
@@ -84,6 +91,7 @@ function TaskItem({ task, onDelete, onEdit, onToggle }) {
 
         <div className="task-meta">
           <span className={badgeClassName}>{task.category}</span>
+          {isOverdue && <span className="overdue-label">Overdue</span>}
           <span className="task-due">
             Due <time dateTime={task.dueDate}>{formatDate(task.dueDate)}</time>
           </span>
