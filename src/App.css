@@ -21,11 +21,6 @@
   font-size: 1.15rem;
 }
 
-.placeholder-text {
-  margin: 0;
-  color: var(--text-muted);
-}
-
 /* Desktop: form on the left (fixed width), list on the right */
 @media (min-width: 1024px) {
   .app-layout {

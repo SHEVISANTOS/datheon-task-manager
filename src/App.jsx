@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Header from './components/Header.jsx'
 import TaskForm from './components/TaskForm.jsx'
+import TaskList from './components/TaskList.jsx'
 import './App.css'
 
 function App() {
@@ -32,12 +33,9 @@ function App() {
           <TaskForm onAddTask={addTask} />
         </section>
 
-        {/* Feature 3 puts the task cards here */}
         <section className="panel list-panel" aria-labelledby="list-heading">
           <h2 id="list-heading">Your tasks</h2>
-          <p className="placeholder-text" aria-live="polite">
-            {tasks.length === 1 ? '1 task added.' : `${tasks.length} tasks added.`}
-          </p>
+          <TaskList tasks={tasks} />
         </section>
       </main>
     </>

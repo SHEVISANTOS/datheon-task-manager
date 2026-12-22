@@ -1,0 +1,57 @@
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.task-content {
+  /* min-width: 0 lets very long titles wrap instead of stretching the card */
+  min-width: 0;
+}
+
+.task-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.task-due {
+  color: var(--text-muted);
+}
+
+.category-badge {
+  padding: 0.15rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+/* One colour per category; the values are in index.css for both themes */
+.badge-work {
+  color: var(--badge-work-text);
+  background-color: var(--badge-work-bg);
+}
+
+.badge-personal {
+  color: var(--badge-personal-text);
+  background-color: var(--badge-personal-bg);
+}
+
+.badge-study {
+  color: var(--badge-study-text);
+  background-color: var(--badge-study-bg);
+}

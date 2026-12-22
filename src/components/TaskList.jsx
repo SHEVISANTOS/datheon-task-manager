@@ -1,0 +1,19 @@
+import TaskItem from './TaskItem.jsx'
+import './TaskList.css'
+
+function TaskList({ tasks }) {
+  // Simple message for now; feature 11 makes the empty states nicer
+  if (tasks.length === 0) {
+    return <p className="task-list-empty">No tasks yet.</p>
+  }
+
+  return (
+    <ul className="task-list">
+      {tasks.map((task) => (
+        <TaskItem key={task.id} task={task} />
+      ))}
+    </ul>
+  )
+}
+
+export default TaskList
