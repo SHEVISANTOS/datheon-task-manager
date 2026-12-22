@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Header from './components/Header.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
@@ -8,10 +8,16 @@ import { getTodayString } from './utils/validateTask.js'
 import useLocalStorage from './hooks/useLocalStorage.js'
 import './App.css'
 
-// The sentence shown when the list is empty, depending on why it is empty
-function getEmptyMessage(totalTasks, tasksInCategoryCount, statusFilter, categoryFilter) {
+// What to show when the list is empty, depending on why it is empty.
+// type picks the icon and the button: 'start', 'done' or 'filtered'.
+function getEmptyState(totalTasks, tasksInCategoryCount, statusFilter, categoryFilter) {
   if (totalTasks === 0) {
-    return 'No tasks yet.'
+    return {
+      type: 'start',
+      title: 'No tasks yet',
+      hint: 'Add your first task with the form.',
+      actionLabel: 'Add a task',
+    }
   }
 
   // "Study " when a category is picked, nothing when it is "All"
@@ -21,15 +27,29 @@ function getEmptyMessage(totalTasks, tasksInCategoryCount, statusFilter, categor
   }
 
   if (tasksInCategoryCount === 0) {
-    return `No ${categoryWord}tasks yet.`
+    return {
+      type: 'filtered',
+      title: `No ${categoryWord}tasks`,
+      hint: 'Try another category.',
+      actionLabel: 'Clear filters',
+    }
   }
+
   if (statusFilter === 'active') {
-    return `No active ${categoryWord}tasks: all done!`
+    return {
+      type: 'done',
+      title: 'All done!',
+      hint: `No active ${categoryWord}tasks left. Nice work.`,
+      actionLabel: 'Show all',
+    }
   }
-  if (statusFilter === 'completed') {
-    return `No completed ${categoryWord}tasks yet.`
+
+  return {
+    type: 'filtered',
+    title: `No completed ${categoryWord}tasks`,
+    hint: 'Tick a task when you finish it.',
+    actionLabel: 'Clear filters',
   }
-  return `No ${categoryWord}tasks yet.`
 }
 
 function App() {
@@ -55,6 +75,19 @@ function App() {
     return () => clearInterval(timerId)
   }, [])
 
+  // A handle on the form's Title input, so the empty state's
+  // "Add a task" button can put the cursor there
+  const titleInputRef = useRef(null)
+
+  function focusTitleInput() {
+    titleInputRef.current.focus()
+  }
+
+  function clearFilters() {
+    setStatusFilter('all')
+    setCategoryFilter('All')
+  }
+
   // Everything below is worked out from state on every render, never
   // stored separately, so it can never get out of sync with the tasks.
 
@@ -78,6 +111,19 @@ function App() {
     visibleTasks = tasksInCategory.filter((task) => !task.completed)
   } else if (statusFilter === 'completed') {
     visibleTasks = tasksInCategory.filter((task) => task.completed)
+  }
+
+  const emptyState = getEmptyState(
+    tasks.length,
+    tasksInCategory.length,
+    statusFilter,
+    categoryFilter
+  )
+
+  // "Add a task" goes to the form; every other button clears the filters
+  let emptyStateAction = clearFilters
+  if (emptyState.type === 'start') {
+    emptyStateAction = focusTitleInput
   }
 
   // TaskForm sends { title, category, dueDate }; App adds the rest
@@ -132,7 +178,7 @@ function App() {
       <main className="app-layout">
         <section className="panel form-panel" aria-labelledby="form-heading">
           <h2 id="form-heading">Add a task</h2>
-          <TaskForm onAddTask={addTask} />
+          <TaskForm onAddTask={addTask} titleInputRef={titleInputRef} />
         </section>
 
         <section className="panel list-panel" aria-labelledby="list-heading">
@@ -149,12 +195,8 @@ function App() {
           <TaskList
             tasks={visibleTasks}
             today={today}
-            emptyMessage={getEmptyMessage(
-              tasks.length,
-              tasksInCategory.length,
-              statusFilter,
-              categoryFilter
-            )}
+            emptyState={emptyState}
+            onEmptyAction={emptyStateAction}
             onDeleteTask={deleteTask}
             onEditTask={updateTask}
             onToggleTask={toggleTask}

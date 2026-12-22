@@ -7,7 +7,7 @@ import './TaskForm.css'
 // in the date picker. The real check in validateTask() uses a fresh value.
 const todayForPicker = getTodayString()
 
-function TaskForm({ onAddTask }) {
+function TaskForm({ onAddTask, titleInputRef }) {
   const [title, setTitle] = useState('')
   const [category, setCategory] = useState(categories[0])
   const [dueDate, setDueDate] = useState('')
@@ -37,6 +37,7 @@ function TaskForm({ onAddTask }) {
       <div className="form-field">
         <label htmlFor="task-title">Title</label>
         <input
+          ref={titleInputRef}
           id="task-title"
           type="text"
           value={title}

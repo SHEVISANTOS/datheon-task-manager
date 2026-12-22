@@ -1,17 +1,26 @@
 import TaskItem from './TaskItem.jsx'
+import EmptyState from './EmptyState.jsx'
 import './TaskList.css'
 
 function TaskList({
   tasks,
   today,
-  emptyMessage,
+  emptyState,
+  onEmptyAction,
   onDeleteTask,
   onEditTask,
   onToggleTask,
 }) {
-  // Simple message for now; feature 11 makes the empty states nicer
   if (tasks.length === 0) {
-    return <p className="task-list-empty">{emptyMessage}</p>
+    return (
+      <EmptyState
+        type={emptyState.type}
+        title={emptyState.title}
+        hint={emptyState.hint}
+        actionLabel={emptyState.actionLabel}
+        onAction={onEmptyAction}
+      />
+    )
   }
 
   return (
